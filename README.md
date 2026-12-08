@@ -1,5 +1,7 @@
 # Antigravity Mobile Auth (`antigravity-mobile-auth`)
 
+![Antigravity Mobile Auth Banner](docs/images/banner.svg)
+
 [![CI](https://github.com/zjy340123-code/paseo-antigravity-mobile-auth/actions/workflows/ci.yml/badge.svg)](https://github.com/zjy340123-code/paseo-antigravity-mobile-auth/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Paseo Plugin](https://img.shields.io/badge/Paseo-%3E%3D0.17.6-6366f1.svg)](https://paseo.sh)
