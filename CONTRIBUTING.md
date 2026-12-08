@@ -15,7 +15,9 @@ Before opening a pull request, run:
 
 ```powershell
 npm run typecheck
+npm test
 python -m py_compile server/pty_login_helper.py
+python -m unittest discover -s tests -v
 ```
 
 If testing with a local Paseo instance:

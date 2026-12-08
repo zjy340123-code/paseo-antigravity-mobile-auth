@@ -1,0 +1,26 @@
+name: Feature Request
+description: Suggest an enhancement or platform support improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Use Case
+      description: What workflow pain point does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the expected UX, configuration, or RPC behavior.
+    validations:
+      required: true
+  - type: checkboxes
+    id: security
+    attributes:
+      label: Security Alignment
+      options:
+        - label: This proposal preserves the zero-credential-tampering boundary (no reading/modifying OS keyring or token files).
+          required: true

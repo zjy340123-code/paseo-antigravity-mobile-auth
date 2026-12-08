@@ -178,13 +178,19 @@ Defined in [`shared/contracts.ts`](shared/contracts.ts) with strict Zod validati
 # TypeScript strict type-checking
 npm run typecheck
 
-# Python helper syntax check
+# TypeScript unit tests (Node 24+ native TS runner)
+npm test
+
+# Python helper syntax check & unit tests
 python -m py_compile server/pty_login_helper.py
+python -m unittest discover -s tests -v
 
 # Hot-reload in Paseo
 paseo plugin reload antigravity-mobile-auth
 paseo plugin logs antigravity-mobile-auth
 ```
+
+See also: [Architecture & Design Notes](docs/architecture.md) · [Security Policy](SECURITY.md) · [Contributing Guide](CONTRIBUTING.md).
 
 ---
 
@@ -201,8 +207,12 @@ paseo plugin logs antigravity-mobile-auth
 │   └── auth-screen.tsx       # React Native UI for mobile & desktop Paseo
 ├── server/
 │   ├── config.ts             # Layered runtime configuration resolver
+│   ├── parsers.ts            # Pure email masking, OAuth URL/code & usage parsers
 │   ├── auth-flow.ts          # OAuth lifecycle, usage parsing, idle agent reloader
 │   └── pty_login_helper.py   # Windows ConPTY wrapper for official agy TUI
+├── tests/                    # Node & Python unit test suites
+├── docs/
+│   └── architecture.md       # State machine, reload invariants & troubleshooting
 ├── local.config.example.json # Example host override config
 ├── requirements.txt          # Python dependencies (pywinpty)
 └── .github/workflows/ci.yml  # Automated TypeScript & Python CI checks

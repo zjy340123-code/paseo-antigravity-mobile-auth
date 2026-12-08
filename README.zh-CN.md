@@ -113,13 +113,19 @@
 # TypeScript 严格类型检查
 npm run typecheck
 
-# Python 辅助脚本语法检查
+# TypeScript 单元测试（Node 24+）
+npm test
+
+# Python 辅助脚本语法检查与单元测试
 python -m py_compile server/pty_login_helper.py
+python -m unittest discover -s tests -v
 
 # Paseo 热重载与日志查看
 paseo plugin reload antigravity-mobile-auth
 paseo plugin logs antigravity-mobile-auth
 ```
+
+延伸阅读：[架构与设计说明](docs/architecture.md) · [安全策略](SECURITY.md) · [贡献指南](CONTRIBUTING.md)。
 
 ---
 

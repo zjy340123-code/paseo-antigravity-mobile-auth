@@ -1,0 +1,44 @@
+name: Bug Report
+description: Report a bug, Paseo upgrade regression, or agy CLI TUI anchor change
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue. Please **never paste raw OAuth codes, tokens, or unmasked email addresses**.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue and expected behavior clearly.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Versions of Paseo, Antigravity CLI (agy), Python, and Windows.
+      placeholder: |
+        - OS: Windows 11
+        - Paseo: 0.20.0
+        - agy: 1.5.26
+        - Python / pywinpty: 3.12 / 2.0.x
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Open Antigravity Auth screen in Paseo
+        2. Tap ...
+        3. Observe error
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted Logs (Optional)
+      description: Output of `paseo plugin logs antigravity-mobile-auth` (ensure no private emails or tokens).
+      render: text

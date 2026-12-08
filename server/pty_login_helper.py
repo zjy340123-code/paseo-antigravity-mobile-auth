@@ -77,7 +77,8 @@ def count_events_in_cwd_logs(
         try:
             if os.path.getmtime(path) < min_mtime:
                 break
-            text = open(path, encoding="utf-8", errors="replace").read()
+            with open(path, encoding="utf-8", errors="replace") as fh:
+                text = fh.read()
             if cwd_low not in text.lower():
                 continue
             counts[path] = len(pattern.findall(text))
@@ -99,7 +100,8 @@ def has_new_log_event(
         try:
             if os.path.getmtime(path) < min_mtime:
                 break
-            text = open(path, encoding="utf-8", errors="replace").read()
+            with open(path, encoding="utf-8", errors="replace") as fh:
+                text = fh.read()
             if cwd_low not in text.lower():
                 continue
             if len(pattern.findall(text)) > baseline.get(path, 0):
