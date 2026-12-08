@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: TypeScript & Python Checks
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Python syntax check
+        run: python -m py_compile server/pty_login_helper.py
+
+      - name: Verify no hardcoded drive paths in source files
+        shell: pwsh
+        run: |
+          $hits = Get-ChildItem -Path client, server, shared, index.client.tsx, index.server.ts -Recurse -File |
+            Where-Object { $_.FullName -notmatch '\\__pycache__\\' } |
+            Select-String -Pattern '(?<![A-Za-z])[C-Z]:\\'
+          if ($hits) {
+            Write-Error "Found hardcoded Windows drive paths in source files:"
+            $hits | ForEach-Object { Write-Host "$($_.Path):$($_.LineNumber): $($_.Line)" }
+            exit 1
+          }
+          Write-Host "Clean: no hardcoded drive paths found in source files."

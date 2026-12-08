@@ -1,0 +1,54 @@
+{
+  "name": "antigravity-mobile-auth",
+  "version": "0.1.0",
+  "description": "A Paseo plugin for mobile & desktop Google OAuth account switching, idle agent reloading, and quota tracking for Antigravity CLI (zero credential tampering).",
+  "author": "zjy340123-code <252754760+zjy340123-code@users.noreply.github.com>",
+  "license": "MIT",
+  "homepage": "https://github.com/zjy340123-code/paseo-antigravity-mobile-auth#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zjy340123-code/paseo-antigravity-mobile-auth.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zjy340123-code/paseo-antigravity-mobile-auth/issues"
+  },
+  "keywords": [
+    "paseo",
+    "paseo-plugin",
+    "antigravity",
+    "agy",
+    "oauth",
+    "mobile",
+    "account-switcher",
+    "ai-coding-agent"
+  ],
+  "files": [
+    "paseo-plugin.json",
+    "OVERVIEW.md",
+    "OVERVIEW.*.md",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "requirements.txt",
+    "local.config.example.json",
+    "index.client.ts",
+    "index.client.tsx",
+    "index.server.ts",
+    "index.server.tsx",
+    "client/",
+    "server/",
+    "shared/"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@getpaseo/plugin": "0.17.6",
+    "@tanstack/react-query": "^5.90.11",
+    "@types/react": "~19.2.0",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "typescript": "^5.9.3",
+    "zod": "^4.4.3"
+  }
+}

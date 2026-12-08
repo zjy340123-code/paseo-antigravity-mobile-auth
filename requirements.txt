@@ -1,0 +1,2 @@
+# Windows ConPTY driver used by server/pty_login_helper.py
+pywinpty>=2.0.0

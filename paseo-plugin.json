@@ -1,0 +1,9 @@
+{
+  "id": "antigravity-mobile-auth",
+  "name": "Antigravity 切号助手",
+  "description": "Paseo 移动端官方 OAuth 切号与多账号额度辅助（零凭据改写）",
+  "media": [],
+  "requirements": {
+    "paseo": ">=0.17.6"
+  }
+}
